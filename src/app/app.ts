@@ -17,30 +17,25 @@ export class App {
 
   ngOnInit() {
     this.getIp();
+    let titleElement = document.getElementById("title");
+    let paragraphElement = document.getElementById("paragraph");
+;
+
+
 
     setInterval(() => {
       this.currentHour.set(new Date().toLocaleTimeString());
-      let nColor = Math.floor(Math.random() * 10);
-      console.log("n coleur : "+nColor);
-      if (nColor < 3) {
-        nColor = 3;
+      
+      if (Math.floor(Math.random() * 10) % 2 === 0) {
+        document.body.removeAttribute("background-image");
+        document.body.style = this.getLinearGradient(); }
+      else {
+        document.body.style.backgroundImage = `portrait.jpg`;
       }
-      let string = `background:linear-gradient(${Math.floor(Math.random() * 360)}deg,`;
-      let pourcentage = 0
-      for (let i = 0; i < nColor; i++) {
-        pourcentage = ((Math.floor(Math.random() * 100) / nColor) + pourcentage);
-        string += `hsl(${Math.floor(Math.random() * 360)}, 100%, 50%) ${pourcentage}%`;
-        if (i < nColor - 1) {
-          string += `,`;
-        }
-      }
-      string += `);`;
-      document.body.style = string;
-      /*document.body.style = `background:linear-gradient(90deg, 
-      hsl(${color1}, 100%, 50%) 19%, 
-      hsl(${color2}, 100%, 50%) 25%, 
-      hsl(${color3}, 100%, 50%) 67%,
-      hsl(${5},      100%, 50%) 75%);`;*/
+      
+      titleElement!.style.color = this.getRandomHSLColor();
+      paragraphElement!.style.color = this.getRandomHSLColor();
+      
 
 
       
@@ -54,8 +49,27 @@ export class App {
       }
     });
   }
-} 
+  getLinearGradient() {
+    let nColor = Math.floor(Math.random() * 5);
+      if (nColor < 3) {
+        nColor = 3;
+      }
+      let string = `background:linear-gradient(${Math.floor(Math.random() * 360)}deg,`;
+      let pourcentage = 0
+      for (let i = 0; i < nColor; i++) {
+        pourcentage = ((Math.floor(Math.random() * 100) / nColor) + pourcentage);
+        string += `${this.getRandomHSLColor()} ${pourcentage}%`;
+        if (i < nColor - 1) {
+          string += `,`;
+        }
+      }
+      string += `);`;
+      return string;
+  }
 
+  getRandomHSLColor() {
+    return `hsl(${Math.floor(Math.random() * 360)}, 100%, 50%)`;
+  }
 
 
 /*
@@ -83,7 +97,6 @@ export class App {
         console.error('Erreur IP :', error);
       }
     });
-  }
+  }*/
 }
 
-*/
